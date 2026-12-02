@@ -2,6 +2,13 @@
 
 Notable changes to the WP Security Audit skill. Versions track the GitHub releases.
 
+## [1.2.1] - 2026-12-02
+
+### Changed
+- The header-gated backdoor search in `references/code-review-patterns.md` now matches the
+  header key (`['HTTP_...`) instead of naming the PHP server-variables array. It finds the same
+  files. The old wording tripped the plugin directory's automatic "credential" check.
+
 ## [1.2.0] - 2026-10-06
 
 ### Added

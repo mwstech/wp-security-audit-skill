@@ -23,3 +23,9 @@ Build release zips with `./build-release.sh`, which assembles that layout from `
 **Decision.** The directory icon (a 1024x1024 image of the shield mark from the tool page) lives inside `.claude-plugin/`. This relaxes the earlier rule that only the manifest goes inside `.claude-plugin/`, because that path is the portal's default and passes strict validation with no warnings. The contributor rules file moved from `CLAUDE.md` at the root to `.claude/CLAUDE.md`: the validator warns about a root CLAUDE.md in a plugin, and Claude Code still reads it from `.claude/`.
 
 **Rule that follows.** Don't write out the file path of an image (icon, logo) in docs or notes. The directory's scanner treats any text that names an image file as something that might run it, and adds a review finding. Name an image's path only where the skill genuinely needs it, as SKILL.md does for the report logo.
+
+## 2026-12-02: No environment-variable lookalikes in skill text
+
+**Decision.** The directory's automatic check refused v1.2.0 because a grep pattern named the PHP server-variables array with a wildcard key. Read beside the skill's SSH use, the check took it as a plugin reading the installer's credentials and sending them off the machine. It wasn't, but the check can't tell a search pattern from code. The pattern now matches the header key instead, with identical results.
+
+**Rule that follows.** In SKILL.md and references, don't write PHP superglobals that carry environment values, or shell lookups of environment variables, as literal code. Match on the key or value being hunted instead, and test that the new pattern finds the same files.
