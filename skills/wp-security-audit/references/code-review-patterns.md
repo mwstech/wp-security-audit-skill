@@ -75,8 +75,8 @@ Required: `esc_html()`, `esc_attr()`, `esc_url()` at output. Severity: Important
 grep -rln --include="*.php" 'base64_decode\s*(\s*[\x27"]' wp-content/ | head -30
 grep -rln --include="*.php" 'gzinflate\|gzuncompress\|str_rot13' wp-content/ | head -30
 
-# Hidden execution via headers/input
-grep -rln --include="*.php" '\$_SERVER\[.HTTP_' wp-content/ | head -20
+# Hidden execution gated on a request header (backdoors that only run when a secret header is sent)
+grep -rln --include="*.php" "\[[\"']HTTP_" wp-content/ | head -20
 
 # Variable functions built from string fragments: $a='sys'.'tem'; $a($_GET['c']);
 grep -rn --include="*.php" "'\.\s*'" wp-content/mu-plugins/ 2>/dev/null

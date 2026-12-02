@@ -1,7 +1,7 @@
 {
   "name": "wp-security-audit",
   "displayName": "WP Security Audit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Read-only security audit of a live WordPress site, run from outside WordPress: plugin and theme CVE cross-check, core checksum verification, wp-config and permission review, malware and rogue-admin detection, and an optional access-log timeline. Produces a Critical / Important / Polish report with the exact fix for each finding.",
   "author": {
     "name": "Macronimous Web Solutions",
