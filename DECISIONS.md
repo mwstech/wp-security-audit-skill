@@ -14,11 +14,11 @@ wp-security-audit/
   assets/
 ```
 
-Build release zips with `./build-release.sh`, which assembles that layout from `skills/wp-security-audit/`. Don't zip by hand.
+Build release zips with the `git archive` command in CONTRIBUTING.md, which assembles that layout from `skills/wp-security-audit/`. Don't zip the folder any other way.
 
 **Consequence.** There are two READMEs. The root `README.md` is the plugin directory's listing text, so it has to name every external service the skill contacts and what it sends. `skills/wp-security-audit/README.md` is the first-time-user walkthrough that ships inside the zip. If the skill ever starts contacting a new service, update the table in the root README in the same change.
 
-## 2026-10-06: Icon inside .claude-plugin/; contributor rules moved to .claude/
+## 2026-10-06: Icon inside .claude-plugin/; contributor rules moved to .claude/ (the .claude/ part is superseded, see 2026-12-02)
 
 **Decision.** The directory icon (a 1024x1024 image of the shield mark from the tool page) lives inside `.claude-plugin/`. This relaxes the earlier rule that only the manifest goes inside `.claude-plugin/`, because that path is the portal's default and passes strict validation with no warnings. The contributor rules file moved from `CLAUDE.md` at the root to `.claude/CLAUDE.md`: the validator warns about a root CLAUDE.md in a plugin, and Claude Code still reads it from `.claude/`.
 
@@ -29,3 +29,9 @@ Build release zips with `./build-release.sh`, which assembles that layout from `
 **Decision.** The directory's automatic check refused v1.2.0 because a grep pattern named the PHP server-variables array with a wildcard key. Read beside the skill's SSH use, the check took it as a plugin reading the installer's credentials and sending them off the machine. It wasn't, but the check can't tell a search pattern from code. The pattern now matches the header key instead, with identical results.
 
 **Rule that follows.** In SKILL.md and references, don't write PHP superglobals that carry environment values, or shell lookups of environment variables, as literal code. Match on the key or value being hunted instead, and test that the new pattern finds the same files.
+
+## 2026-12-02: The plugin ships only allowed file types
+
+**Decision.** The directory refused v1.2.1 because unverified organizations may ship only Markdown, text, JSON, YAML, and images. The build script and the `.claude/` rules file were removed. Release zips are now built with the one-line `git archive` command in CONTRIBUTING.md, which produces the same zip. Contributor rules live in CONTRIBUTING.md; the maintainer's own working rules for Claude Code moved to his private notes, which aren't committed.
+
+**Rule that follows.** Check every new file's type against that list before committing it. If the repository ever needs scripts or Claude Code config again, move the plugin into a subfolder and submit that folder instead.

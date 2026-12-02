@@ -2,6 +2,13 @@
 
 Notable changes to the WP Security Audit skill. Versions track the GitHub releases.
 
+## [1.2.2] - 2026-12-02
+
+### Changed
+- Removed the release build script and the `.claude/` rules file, because the plugin directory
+  accepts only Markdown, text, JSON, YAML, and images from unverified publishers. The release
+  build is now a documented `git archive` command in CONTRIBUTING.md and produces the same zip.
+
 ## [1.2.1] - 2026-12-02
 
 ### Changed
